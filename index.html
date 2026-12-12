@@ -40,8 +40,10 @@ input,select,button{font:inherit;font-size:16px}
 .bnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.bnav button{min-height:44px;min-width:96px;padding:0 16px;border-radius:22px;border:0;background:var(--grn);color:#fff;font-weight:700;cursor:pointer}.bnav button:disabled{opacity:.3}.bmid{display:flex;flex-direction:column;align-items:center;gap:4px}.bnav .btoc{min-height:38px;min-width:0;background:var(--card);color:var(--grn);border:1px solid var(--grn)}.pg .tocl{float:right;font-size:13px;font-weight:700;color:var(--grn);cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:3px 10px;background:none}#bpn{font-size:14px;color:var(--mut)}
 svg.bowl{width:100%;max-height:340px}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.tabs .in{display:flex;gap:4px;overflow-x:auto}
-nav.tabs a{flex:none;padding:14px 16px;color:var(--mut);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav.tabs .in{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.tabs a{flex:0 0 auto;white-space:nowrap;min-width:max-content;padding:14px 12px;color:var(--mut);text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+@media (max-width:480px){nav.tabs .in{gap:0;justify-content:space-between}nav.tabs a{padding:12px 6px;font-size:14px}}
+@media (max-width:385px){nav.tabs a{padding:12px 4px;font-size:13px}}
 nav.tabs a.on{color:var(--ink);border-color:var(--red)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
 .chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -115,7 +117,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 <nav class="tabs"><div class="in">
  <a href="#danh-muc" data-v="danh-muc">Danh mục</a>
  <a href="#tu-lanh" data-v="tu-lanh">Tủ lạnh có gì</a>
- <a href="#di-cho" data-v="di-cho" id="tabcho">🛒 Đi chợ</a>
+ <a href="#di-cho" data-v="di-cho" id="tabcho">🛒 Đi chợ<span id="tabn"></span></a>
  <a href="#thuc-don" data-v="thuc-don">Lên thực đơn</a>
 </div></nav>
 
@@ -16437,7 +16439,7 @@ function buildK(){for(const ma in R){const m=/\*\*17\.([^*]*)\*\*([^\n]*)/.exec(
 function kTxt(d){const k=K[d.ma];return k?'~'+(Math.round(k.mid/10)*10)+' kcal/'+esc(k.u):''}
 function cartGet(){try{const c=JSON.parse(lsGet('cart')||'[]');return Array.isArray(c)?c.filter(x=>x&&R[x.ma]):[]}catch(e){return []}}
 function cartSet(c){try{window.localStorage.setItem('cart',JSON.stringify(c))}catch(e){}cartTab()}
-function cartTab(){const n=cartGet().length;const t=$('#tabcho');if(t)t.textContent='🛒 Đi chợ'+(n?' ('+n+')':'')}
+function cartTab(){const n=cartGet().length;const t=$('#tabn');if(t)t.textContent=n?' ('+n+')':''}
 function cartBtn(ma){const b=$('#addcart');if(!b)return;const on=cartGet().some(x=>x.ma===ma);b.textContent=on?'✓ Đã thêm vào đi chợ (bấm để bỏ)':'🛒 Thêm vào danh sách đi chợ';b.style.background=on?'var(--grn)':''}
 function splitTop(t,sep){const out=[];let dep=0,cur='',i=0;for(const ch of t){if(ch==='(')dep++;if(ch===')')dep=Math.max(0,dep-1);if(dep===0&&ch===sep&&(sep!==','||/\s/.test(t.charAt(i+1)||' '))){out.push(cur);cur=''}else cur+=ch;i++}out.push(cur);return out.map(x=>x.trim()).filter(Boolean)}
 const PANTRY=/^(muối|đường|nước mắm|tiêu|hạt tiêu|dầu ăn|dầu thực vật|dầu chiên|dầu|bột ngọt|mì chính|hạt nêm|nước|nước lọc|nước sôi|nước ấm|nước lạnh|nước đá|đá viên|giấm|xì dầu|nước tương|dầu hào|bột canh|tỏi bột|ớt bột|bột nghệ|dầu điều|dầu mè|đường cát|đường trắng|muối hạt)$/;
